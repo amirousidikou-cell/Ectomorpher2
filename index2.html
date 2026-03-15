@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ectomorph Blueprint — John's Method</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --dark:#0F0F1A;
+  --dark2:#1A1A2E;
+  --dark3:#22223A;
+  --accent:#E94560;
+  --gold:#F5A623;
+  --gold2:#FFD166;
+  --text:#F0F0F0;
+  --text2:#A0A0B8;
+  --text3:#606078;
+  --border:rgba(255,255,255,0.08);
+  --card:rgba(255,255,255,0.04);
+  --card2:rgba(255,255,255,0.07);
+  --radius:14px;
+  --radius-sm:8px;
+}
+html,body{height:100%;background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;position:relative;background:var(--dark)}
+
+/* SCREENS */
+.screen{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:0 0 90px}
+.screen.active{display:block}
+.screen::-webkit-scrollbar{width:0}
+
+/* HEADER */
+.page-header{padding:24px 20px 12px;position:sticky;top:0;background:var(--dark);z-index:5;border-bottom:0.5px solid var(--border)}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--text)}
+.page-sub{font-size:13px;color:var(--text2);margin-top:1px}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(15,15,26,0.97);backdrop-filter:blur(12px);border-top:0.5px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 16px;z-index:100}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:4px 16px;border-radius:var(--radius-sm);color:var(--text3);font-size:11px;font-family:'DM Sans',sans-serif;transition:color 0.2s}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active .nav-icon-wrap{background:rgba(233,69,96,0.15)}
+.nav-icon-wrap{width:36px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:20px;transition:background 0.2s}
+.nav-icon{font-size:17px;line-height:1}
+
+/* ONBOARDING */
+#screen-onboard{padding-bottom:40px}
+.ob-bg{background:linear-gradient(160deg,#1A1A2E 0%,#0F0F1A 60%);padding:36px 20px 28px;position:relative;overflow:hidden}
+.ob-bg::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:rgba(233,69,96,0.08);border-radius:50%}
+.ob-bg::after{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;background:rgba(245,166,35,0.06);border-radius:50%}
+.ob-eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.ob-title{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;letter-spacing:1px;margin-bottom:8px}
+.ob-title span{color:var(--accent)}
+.ob-desc{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:24px;max-width:320px}
+.ob-proof{display:flex;gap:20px}
+.ob-stat{text-align:left}
+.ob-stat-n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);letter-spacing:1px}
+.ob-stat-l{font-size:11px;color:var(--text3);margin-top:-2px}
+.ob-divider{width:1px;background:var(--border);align-self:stretch}
+
+.ob-form{padding:24px 20px}
+.form-label{font-size:12px;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;font-weight:500;margin-bottom:6px;display:block}
+.form-group{margin-bottom:16px}
+.form-input{width:100%;padding:13px 16px;background:var(--card2);border:0.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--accent)}
+.form-input::placeholder{color:var(--text3)}
+.btn-start{width:100%;padding:16px;background:var(--accent);border:none;border-radius:var(--radius-sm);color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.3px;transition:opacity 0.2s;margin-top:8px}
+.btn-start:active{opacity:0.85}
+.ob-note{text-align:center;font-size:12px;color:var(--text3);margin-top:12px}
+
+/* DASHBOARD */
+.dash-hero{margin:16px;background:var(--dark2);border-radius:var(--radius);padding:20px;border:0.5px solid var(--border);position:relative;overflow:hidden}
+.dash-hero::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(233,69,96,0.07);border-radius:50%}
+.dash-hi{font-size:13px;color:var(--text2)}
+.dash-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;margin:2px 0}
+.dash-week{display:inline-block;background:rgba(245,166,35,0.15);color:var(--gold);font-size:12px;padding:3px 10px;border-radius:999px;margin-top:2px;font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 16px 16px}
+.metric-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 10px;text-align:center}
+.metric-val{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--text)}
+.metric-val.accent{color:var(--accent)}
+.metric-lbl{font-size:11px;color:var(--text3);margin-top:1px}
+.section-label{font-size:11px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:0 16px;margin-bottom:8px}
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin:0 16px 12px}
+.prog-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.prog-row span{color:var(--text2)}
+.prog-row strong{color:var(--accent)}
+.prog-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-bar{height:100%;background:var(--accent);border-radius:3px;transition:width 0.6s cubic-bezier(.25,.8,.25,1)}
+.tip-eyebrow{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.tip-text{font-size:14px;color:var(--text2);line-height:1.6}
+.alarm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.alarm-item{background:var(--card2);border-radius:var(--radius-sm);padding:8px 10px;font-size:12px;color:var(--text2)}
+.alarm-item strong{color:var(--text);display:block;font-size:13px}
+
+/* MEALS */
+.total-pill{display:flex;justify-content:space-between;align-items:center;background:var(--dark2);border-radius:var(--radius-sm);padding:12px 16px;margin:16px 16px 12px;border:0.5px solid var(--border)}
+.total-pill span{font-size:13px;color:var(--text2)}
+.total-pill strong{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold);letter-spacing:1px}
+.meal-card{border:0.5px solid var(--border);border-radius:var(--radius);margin:0 16px 10px;overflow:hidden;background:var(--card)}
+.meal-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 14px;cursor:pointer;transition:background 0.15s}
+.meal-hdr:hover{background:var(--card2)}
+.meal-left{display:flex;align-items:center;gap:12px}
+.meal-num{width:34px;height:34px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:16px;color:#fff;letter-spacing:1px;flex-shrink:0}
+.meal-nm{font-size:14px;font-weight:500;color:var(--text)}
+.meal-tm{font-size:12px;color:var(--text3);margin-top:1px}
+.meal-right{text-align:right}
+.meal-kcal{font-size:13px;color:var(--accent);font-weight:600}
+.meal-chevron{font-size:10px;color:var(--text3);margin-top:2px;transition:transform 0.2s}
+.meal-body{display:none;padding:12px 14px;border-top:0.5px solid var(--border);background:rgba(0,0,0,0.2)}
+.meal-body.open{display:block}
+.meal-chevron.open{transform:rotate(180deg)}
+.food-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.food-row:last-of-type{border-bottom:none}
+.food-nm{color:var(--text)}
+.food-qty{color:var(--text3)}
+.meal-note-txt{font-size:12px;color:var(--text3);margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border);line-height:1.5;font-style:italic}
+.clean-note{background:rgba(245,166,35,0.07);border-radius:var(--radius-sm);padding:10px 14px;margin:0 16px 16px;font-size:13px;color:var(--gold2);line-height:1.6;border:0.5px solid rgba(245,166,35,0.2)}
+
+/* TRACKER */
+.weight-add-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin:16px 16px 12px}
+.w-input-row{display:flex;gap:8px;margin-top:10px}
+.w-input{flex:1;padding:12px 14px;background:var(--dark2);border:0.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:16px;font-family:'DM Sans',sans-serif;outline:none}
+.w-input:focus{border-color:var(--accent)}
+.btn-add{padding:12px 20px;background:var(--accent);border:none;border-radius:var(--radius-sm);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.chart-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin:0 16px 12px}
+.chart-title{font-size:14px;font-weight:500;margin-bottom:12px;color:var(--text)}
+.chart-wrap{position:relative;height:180px}
+.log-list{padding:0 16px;display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.log-item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px}
+.log-date{font-size:13px;color:var(--text2)}
+.log-wt{font-size:14px;font-weight:500}
+.log-diff{font-size:12px;font-weight:500;color:#4CAF50}
+.log-diff.down{color:var(--accent)}
+.empty-state{text-align:center;padding:40px 20px;color:var(--text3);font-size:14px}
+.calc-hero{background:var(--dark2);border-radius:var(--radius);padding:16px;margin:16px 16px 12px;border:0.5px solid var(--border)}
+.calc-select{width:100%;padding:11px 14px;background:var(--dark);border:0.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:10px;appearance:none;cursor:pointer}
+.calc-select:focus{border-color:var(--accent)}
+.calc-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.calc-input{flex:1;padding:11px 14px;background:var(--dark);border:0.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none}
+.calc-input:focus{border-color:var(--accent)}
+.calc-unit{font-size:13px;color:var(--text3);white-space:nowrap}
+.btn-calc{padding:11px 18px;background:var(--accent);border:none;border-radius:var(--radius-sm);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.calc-result{background:rgba(233,69,96,0.08);border:0.5px solid rgba(233,69,96,0.2);border-radius:var(--radius-sm);padding:14px;margin-top:4px;display:none}
+.calc-result.show{display:block}
+.calc-res-main{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);letter-spacing:1px}
+.calc-res-label{font-size:13px;color:var(--text2);margin-top:2px}
+.calc-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.calc-macro{background:var(--card2);border-radius:var(--radius-sm);padding:10px 8px;text-align:center}
+.calc-macro-n{font-size:16px;font-weight:600;color:var(--text)}
+.calc-macro-l{font-size:11px;color:var(--text3);margin-top:2px}
+.food-db-list{display:flex;flex-direction:column;gap:6px;padding:0 16px 16px}
+.food-db-item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;cursor:pointer;transition:background 0.15s}
+.food-db-item:hover{background:var(--card2)}
+.fdb-left{}
+.fdb-name{font-size:13px;color:var(--text)}
+.fdb-cat{font-size:11px;color:var(--text3);margin-top:1px}
+.fdb-kcal{font-size:13px;font-weight:600;color:var(--gold)}
+.sauce-note{background:rgba(245,166,35,0.07);border:0.5px solid rgba(245,166,35,0.2);border-radius:var(--radius-sm);padding:12px 14px;margin:0 16px 12px;font-size:13px;color:var(--gold2);line-height:1.6}
+.daily-prog-bar{display:flex;align-items:center;justify-content:center;padding:8px 16px;margin:0 16px 12px;background:var(--card2);border-radius:var(--radius-sm);font-size:13px;color:var(--text2);border:0.5px solid var(--border)}
+.btn-check{width:100%;margin-top:12px;padding:11px;background:var(--accent);border:none;border-radius:var(--radius-sm);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.btn-customize{width:100%;margin-top:10px;padding:9px;background:transparent;border:0.5px dashed var(--border);border-radius:var(--radius-sm);color:var(--text3);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-customize:hover{border-color:var(--accent);color:var(--accent)}
+.custom-section{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border)}
+.custom-section-title{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;font-weight:500;margin-bottom:6px}
+.custom-mini-item{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);padding:4px 0}
+.custom-mini-kcal{color:var(--gold);font-weight:500}
+.custom-item{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:var(--radius-sm);padding:10px 12px}
+.custom-item-info{display:flex;flex-direction:column;gap:2px}
+.custom-item-name{font-size:13px;color:var(--text)}
+.custom-item-kcal{font-size:11px;color:var(--text3)}
+.custom-item-del{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:4px}
+.celebrate-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:300;align-items:center;justify-content:center;flex-direction:column;}
+.celebrate-overlay.show{display:flex;}
+.celebrate-box{background:var(--dark2);border:0.5px solid rgba(34,197,94,0.3);border-radius:var(--radius);padding:32px 24px;max-width:340px;width:90%;text-align:center;position:relative;}
+.celebrate-emoji{font-size:56px;margin-bottom:16px;display:block;animation:pop 0.4s cubic-bezier(.17,.67,.35,1.4);}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.celebrate-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;color:#22c55e;margin-bottom:8px;}
+.celebrate-sub{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px;}
+.celebrate-sleep{background:rgba(139,92,246,0.12);border:0.5px solid rgba(139,92,246,0.3);border-radius:var(--radius-sm);padding:14px;margin-bottom:20px;}
+.celebrate-sleep-title{font-size:13px;font-weight:600;color:#a78bfa;margin-bottom:4px;}
+.celebrate-sleep-text{font-size:13px;color:var(--text2);line-height:1.5;}
+.btn-celebrate-close{width:100%;padding:13px;background:#22c55e;border:none;border-radius:var(--radius-sm);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* SUPPLEMENTS */
+.supp-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin:0 16px 10px}
+.supp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.supp-name{font-size:15px;font-weight:600;color:var(--text)}
+.badge{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:500}
+.badge.essential{background:rgba(233,69,96,0.15);color:var(--accent)}
+.badge.optional{background:var(--card2);color:var(--text3)}
+.supp-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.doses{display:flex;flex-wrap:wrap;gap:6px}
+.dose{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--dark2);color:var(--text2);border:0.5px solid var(--border)}
+.rule-card{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin:0 16px 10px}
+.rule-icon-wrap{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.rule-icon-wrap.water{background:rgba(33,150,243,0.15)}
+.rule-icon-wrap.sport{background:rgba(76,175,80,0.15)}
+.rule-icon-wrap.alarm{background:rgba(245,166,35,0.15)}
+.rule-title{font-size:14px;font-weight:500;margin-bottom:3px}
+.rule-sub{font-size:12px;color:var(--text2);line-height:1.5}
+/* PROFILE PHOTO */
+.dash-hero{background:var(--dark2);border-radius:var(--radius);padding:20px;margin:16px 0 12px;border:0.5px solid var(--border);position:relative;overflow:hidden}
+.dash-hero::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(233,69,96,0.07);border-radius:50%}
+.dash-hero-top{display:flex;align-items:center;gap:14px}
+.profile-avatar{width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);object-fit:cover;cursor:pointer;flex-shrink:0;background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-avatar-placeholder{width:52px;height:52px;border-radius:50%;border:2px dashed var(--text3);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--card);transition:border-color 0.2s}
+.profile-avatar-placeholder:hover{border-color:var(--accent)}
+/* COUNTDOWN */
+.countdown-card{background:rgba(139,92,246,0.08);border:0.5px solid rgba(139,92,246,0.25);border-radius:var(--radius);padding:14px 16px;margin:0 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.countdown-left{display:flex;flex-direction:column;gap:2px}
+.countdown-label{font-size:11px;color:#a78bfa;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.countdown-sub{font-size:12px;color:var(--text3)}
+.countdown-time{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#a78bfa;letter-spacing:2px}
+/* CHECK ALL BUTTON */
+.btn-check-all{width:calc(100% - 32px);margin:0 16px 12px;padding:11px;background:var(--card2);border:0.5px dashed var(--border);border-radius:var(--radius-sm);color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-check-all:hover{border-color:var(--accent);color:var(--accent)}
+.btn-check-all.all-done{background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3);color:#22c55e}
+</head>
+<body>
+<div class="app">
+
+  <!-- ── ONBOARDING ── -->
+  <div class="screen active" id="screen-onboard">
+    <div class="ob-bg">
+      <div class="ob-eyebrow">John's proven method</div>
+      <div class="ob-title">Ectomorph<br><span>Blueprint</span></div>
+      <div class="ob-desc">The exact nutrition system that helped a 6'3" ectomorph gain 11 lbs in 6 weeks — no gym required.</div>
+      <div class="ob-proof">
+        <div class="ob-stat"><div class="ob-stat-n">+11 LBS</div><div class="ob-stat-l">in 6 weeks</div></div>
+        <div class="ob-divider"></div>
+        <div class="ob-stat"><div class="ob-stat-n">5</div><div class="ob-stat-l">meals/day</div></div>
+        <div class="ob-divider"></div>
+        <div class="ob-stat"><div class="ob-stat-n">6 WKS</div><div class="ob-stat-l">program</div></div>
+      </div>
+    </div>
+    <div class="ob-form">
+      <div class="form-group"><label class="form-label">Your first name</label><input class="form-input" id="ob-name" type="text" placeholder="e.g. Mike" autocomplete="off"></div>
+      <div class="form-group"><label class="form-label">Current weight (lbs)</label><input class="form-input" id="ob-weight" type="number" placeholder="e.g. 155" min="80" max="400"></div>
+      <div class="form-group"><label class="form-label">Target weight (lbs)</label><input class="form-input" id="ob-target" type="number" placeholder="e.g. 166" min="80" max="400"></div>
+      <div class="form-group"><label class="form-label">Height</label><input class="form-input" id="ob-height" type="text" placeholder='e.g. 6&apos;1"'></div>
+      <button class="btn-start" onclick="startApp()">Start my 6-week program →</button>
+      <div class="ob-note">Your data stays on your device. No account needed.</div>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="screen" id="screen-dash">
+    <div class="dash-hero">
+      <div class="dash-hero-top">
+        <div id="profile-avatar-wrap">
+          <div class="profile-avatar-placeholder" onclick="document.getElementById('profile-photo-input').click()" title="Add profile photo">📷</div>
+        </div>
+        <div>
+          <div class="dash-hi">Welcome back,</div>
+          <div class="dash-name" id="dash-name">—</div>
+          <div class="dash-week" id="dash-week">Week 1 of 6</div>
+        </div>
+      </div>
+      <input type="file" id="profile-photo-input" accept="image/*" style="display:none" onchange="handleProfilePhoto(event)">
+    </div>
+    <div class="metrics" style="margin-top:16px">
+      <div class="metric-card"><div class="metric-val" id="m-cur">—</div><div class="metric-lbl">Current lbs</div></div>
+      <div class="metric-card"><div class="metric-val accent" id="m-gain">—</div><div class="metric-lbl">Gained lbs</div></div>
+      <div class="metric-card"><div class="metric-val" id="m-tgt">—</div><div class="metric-lbl">Target lbs</div></div>
+    </div>
+    <div class="section-label">Your progress</div>
+    <div class="card">
+      <div class="prog-row"><span>Goal completion</span><strong id="prog-pct">0%</strong></div>
+      <div class="prog-track"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+    </div>
+    <div class="section-label">Daily reminder</div>
+    <div class="card">
+      <div class="tip-eyebrow">John's tip</div>
+      <div class="tip-text" id="daily-tip">—</div>
+    </div>
+    <div class="section-label">Meal alarms</div>
+    <div class="card">
+      <div class="alarm-grid">
+        <div class="alarm-item"><strong>Meal 1</strong>8:00 AM</div>
+        <div class="alarm-item"><strong>Meal 2</strong>11:00 AM</div>
+        <div class="alarm-item"><strong>Meal 3</strong>2:00 PM</div>
+        <div class="alarm-item"><strong>Meal 4</strong>6:00 PM</div>
+        <div class="alarm-item" style="grid-column:span 2"><strong>Meal 5</strong>Max 1 hour before bed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MEALS ── -->
+  <div class="screen" id="screen-meals">
+    <div class="page-header"><div class="page-title">Meal Plan</div><div class="page-sub">5 scheduled meals · clean bulk</div></div>
+    <div class="total-pill"><span>Estimated daily total</span><strong>~3,100–3,400 KCAL</strong></div>
+    <div class="clean-note">The foods below are recommended for a <strong style="color:var(--gold2)">clean bulk</strong> — lean proteins & complex carbs. Feel free to swap ingredients to your taste, as long as you respect the caloric targets and protein content of each meal.</div>
+    <div class="sauce-note">🍶 <strong style="color:var(--gold2)">Sauces & condiments:</strong> You can add any sauce you like to your meals — BBQ, ketchup, mayo, hot sauce, soy sauce, sriracha... Flavor is what keeps you consistent. A program you enjoy eating is a program you actually stick to.</div>
+    <button class="btn-check-all" id="btn-check-all" onclick="toggleCheckAll()">☐ &nbsp;Check / uncheck all meals</button>
+    <div class="countdown-card" id="countdown-card" style="display:none">
+      <div class="countdown-left">
+        <div class="countdown-label">😴 Next reset in</div>
+        <div class="countdown-sub">Meals auto-reset after 8h sleep</div>
+      </div>
+      <div class="countdown-time" id="countdown-display">—</div>
+    </div>
+    <div id="meals-list"></div>
+  </div>
+
+  <!-- ── CALORIE CALCULATOR ── -->
+  <div class="screen" id="screen-calc">
+    <div class="page-header"><div class="page-title">Calorie Calc</div><div class="page-sub">Find calories for any food swap</div></div>
+    <div class="calc-hero">
+      <div class="tip-eyebrow" style="margin-bottom:10px">Calculate any food</div>
+      <select class="calc-select" id="calc-food">
+        <option value="">— Select a food —</option>
+        <optgroup label="Carbs">
+          <option value="white_rice">White rice (cooked)</option>
+          <option value="brown_rice">Brown rice (cooked)</option>
+          <option value="sweet_potato">Sweet potato (cooked)</option>
+          <option value="oats">Oats (dry)</option>
+          <option value="pasta">Pasta (cooked)</option>
+          <option value="bread">White bread</option>
+          <option value="quinoa">Quinoa (cooked)</option>
+        </optgroup>
+        <optgroup label="Proteins">
+          <option value="chicken_breast">Chicken breast</option>
+          <option value="sardines">Sardines (canned)</option>
+          <option value="tuna">Tuna (canned)</option>
+          <option value="salmon">Salmon</option>
+          <option value="eggs">Eggs (whole)</option>
+          <option value="beef">Beef (lean)</option>
+          <option value="turkey">Turkey breast</option>
+        </optgroup>
+        <optgroup label="Dairy & other">
+          <option value="whole_milk">Whole milk</option>
+          <option value="yogurt">Greek yogurt</option>
+          <option value="cottage">Cottage cheese</option>
+        </optgroup>
+        <optgroup label="Sauces (per tbsp)">
+          <option value="mayo">Mayonnaise</option>
+          <option value="bbq">BBQ sauce</option>
+          <option value="ketchup">Ketchup</option>
+          <option value="hot_sauce">Hot sauce</option>
+          <option value="soy_sauce">Soy sauce</option>
+        </optgroup>
+        <optgroup label="Vegetables">
+          <option value="broccoli">Broccoli</option>
+          <option value="spinach">Spinach</option>
+          <option value="zucchini">Zucchini</option>
+          <option value="green_beans">Green beans</option>
+          <option value="carrots">Carrots</option>
+          <option value="tomato">Tomato</option>
+          <option value="cucumber">Cucumber</option>
+          <option value="bell_pepper">Bell pepper</option>
+        </optgroup>
+      </select>
+      <div class="calc-row">
+        <input class="calc-input" id="calc-qty" type="number" placeholder="Quantity" min="1" max="2000">
+        <span class="calc-unit" id="calc-unit-label">g</span>
+        <button class="btn-calc" onclick="calcFood()">Calculate</button>
+      </div>
+      <div class="calc-result" id="calc-result">
+        <div class="calc-res-main" id="calc-kcal">—</div>
+        <div class="calc-res-label" id="calc-res-sub">calories</div>
+        <div class="calc-macros">
+          <div class="calc-macro"><div class="calc-macro-n" id="calc-p">—</div><div class="calc-macro-l">Protein (g)</div></div>
+          <div class="calc-macro"><div class="calc-macro-n" id="calc-c">—</div><div class="calc-macro-l">Carbs (g)</div></div>
+          <div class="calc-macro"><div class="calc-macro-n" id="calc-f">—</div><div class="calc-macro-l">Fat (g)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-label">Food database (per 100g)</div>
+    <div class="food-db-list" id="food-db-list"></div>
+  </div>
+
+  <!-- ── TRACKER ── -->
+  <div class="screen" id="screen-tracker">
+    <div class="page-header"><div class="page-title">Weight Tracker</div><div class="page-sub">Log your progress every week</div></div>
+    <div class="weight-add-card">
+      <div class="tip-eyebrow">Log today's weight</div>
+      <div class="w-input-row">
+        <input class="w-input" id="new-weight" type="number" placeholder="lbs" step="0.1">
+        <button class="btn-add" onclick="logWeight()">Add entry</button>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Progress chart</div>
+      <div class="chart-wrap"><canvas id="weightChart"></canvas></div>
+    </div>
+    <div class="section-label" style="margin-top:8px">History</div>
+    <div class="log-list" id="weight-log"><div class="empty-state">No entries yet. Log your first weight above.</div></div>
+  </div>
+
+  <!-- ── SUPPLEMENTS ── -->
+  <div class="screen" id="screen-supps">
+    <div class="page-header"><div class="page-title">Supplements</div><div class="page-sub">Protocol & golden rules</div></div>
+    <div style="height:16px"></div>
+    <div class="supp-card">
+      <div class="supp-top"><span class="supp-name">Mass Gainer</span><span class="badge essential">Essential</span></div>
+      <div class="supp-desc">Split your daily dose in two to maintain a constant caloric flow from morning to night — including while you sleep, when your body does most of its rebuilding.</div>
+      <div class="doses"><span class="dose">½ dose — Meal 1 (8 AM)</span><span class="dose">½ dose — Meal 5 (before bed)</span></div>
+    </div>
+    <div class="supp-card">
+      <div class="supp-top"><span class="supp-name">Brewer's Yeast</span><span class="badge essential">Essential</span></div>
+      <div class="supp-desc">Scientifically recognized for helping the stomach redirect and absorb nutrients more efficiently. Naturally stimulates appetite — critical when eating 5 meals/day. Rich in B vitamins, zinc & chromium.</div>
+      <div class="doses"><span class="dose">Tablets — Meal 1</span><span class="dose">Tablets — Meal 3</span><span class="dose">3 tablets — Meal 5</span></div>
+    </div>
+    <div class="supp-card">
+      <div class="supp-top"><span class="supp-name">Creatine</span><span class="badge optional">Gym users</span></div>
+      <div class="supp-desc">Strongly recommended if you train at the gym. Boosts strength, speeds recovery and maximizes muscle fullness. One of the most proven supplements in sports science.</div>
+      <div class="doses"><span class="dose">5g before each session</span></div>
+    </div>
+    <div class="section-label" style="margin-top:8px">The 4 golden rules</div>
+    <div class="rule-card"><div class="rule-icon-wrap water">💧</div><div><div class="rule-title">1.5L water minimum daily</div><div class="rule-sub">Essential for nutrient absorption and muscle growth. Aim for 2L+ on training days. Dehydration kills appetite and slows results.</div></div></div>
+    <div class="rule-card"><div class="rule-icon-wrap sport">🏋️</div><div><div class="rule-title">Smart training only</div><div class="rule-sub">Avoid high-intensity cardio — it burns your surplus and stalls gains. Stick to moderate resistance work: bodyweight or weights.</div></div></div>
+    <div class="rule-card"><div class="rule-icon-wrap alarm">⏰</div><div><div class="rule-title">Set 5 alarms — no exceptions</div><div class="rule-sub">Ectomorphs don't feel hungry enough. Meal timing is non-negotiable. Structure is the entire system.</div></div></div>
+    <div class="rule-card"><div class="rule-icon-wrap" style="background:rgba(139,92,246,0.15)">😴</div><div><div class="rule-title">Minimum 7 hours of sleep</div><div class="rule-sub">Sleep is when your body actually builds muscle. Without enough rest, your body can't process the calories you eat into real gains. 7 hours minimum — 8 is optimal.</div></div></div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- ── NAV ── -->
+  <nav class="nav">
+    <button class="nav-btn active" onclick="goTo('dash','nav-dash')" id="nav-dash"><div class="nav-icon-wrap"><span class="nav-icon">🏠</span></div>Home</button>
+    <button class="nav-btn" onclick="goTo('meals','nav-meals')" id="nav-meals"><div class="nav-icon-wrap"><span class="nav-icon">🍽️</span></div>Meals</button>
+    <button class="nav-btn" onclick="goTo('calc','nav-calc')" id="nav-calc"><div class="nav-icon-wrap"><span class="nav-icon">🔢</span></div>Calories</button>
+    <button class="nav-btn" onclick="goTo('tracker','nav-tracker')" id="nav-tracker"><div class="nav-icon-wrap"><span class="nav-icon">📈</span></div>Tracker</button>
+    <button class="nav-btn" onclick="goTo('supps','nav-supps')" id="nav-supps"><div class="nav-icon-wrap"><span class="nav-icon">💊</span></div>Supps</button>
+  </nav>
+
+  <!-- ── CELEBRATION POPUP ── -->
+  <div class="celebrate-overlay" id="celebrate-overlay">
+    <div class="celebrate-box">
+      <span class="celebrate-emoji">🏆</span>
+      <div class="celebrate-title" id="cel-title">All 5 meals done!</div>
+      <div class="celebrate-sub" id="cel-sub">Incredible work today. You gave your body everything it needs to grow. This is exactly how champions are built — one day at a time.</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+        <div style="background:rgba(34,197,94,0.1);border:0.5px solid rgba(34,197,94,0.25);border-radius:var(--radius-sm);padding:12px;text-align:center;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#22c55e;letter-spacing:1px;" id="cel-kcal">—</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;">kcal today</div>
+        </div>
+        <div style="background:rgba(245,166,35,0.1);border:0.5px solid rgba(245,166,35,0.25);border-radius:var(--radius-sm);padding:12px;text-align:center;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);letter-spacing:1px;" id="cel-days">—</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;">days remaining</div>
+        </div>
+      </div>
+
+      <div class="celebrate-sleep">
+        <div class="celebrate-sleep-title">😴 Now go to sleep</div>
+        <div class="celebrate-sleep-text">Sleep is when your body actually builds muscle. Aim for <strong style="color:#a78bfa">7 to 8 hours tonight</strong> — your gains are made while you rest, not while you train.</div>
+      </div>
+      <button class="btn-celebrate-close" onclick="closeCelebration()">Let's go — see you tomorrow 💪</button>
+    </div>
+  </div>
+</div>
+  <div id="custom-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:flex-end;justify-content:center;">
+    <div style="background:var(--dark2);border-radius:var(--radius) var(--radius) 0 0;width:100%;max-width:430px;max-height:85vh;overflow-y:auto;padding:20px 16px 40px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div>
+          <div class="tip-eyebrow">Customize</div>
+          <div style="font-size:18px;font-weight:500;" id="custom-meal-num">Meal</div>
+        </div>
+        <button onclick="closeCustomMeal()" style="background:var(--card2);border:none;color:var(--text2);font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer;">✕</button>
+      </div>
+      <input type="hidden" id="custom-meal-id" value="1">
+
+      <div style="font-size:12px;color:var(--text3);margin-bottom:10px;letter-spacing:0.5px;text-transform:uppercase;font-weight:500;">Add a food</div>
+      <select class="calc-select" id="cc-food">
+        <option value="">— Select a food —</option>
+        <optgroup label="Carbs"><option value="white_rice">White rice</option><option value="brown_rice">Brown rice</option><option value="sweet_potato">Sweet potato</option><option value="oats">Oats</option><option value="pasta">Pasta</option><option value="bread">White bread</option><option value="quinoa">Quinoa</option></optgroup>
+        <optgroup label="Proteins"><option value="chicken_breast">Chicken breast</option><option value="sardines">Sardines</option><option value="tuna">Tuna</option><option value="salmon">Salmon</option><option value="eggs">Eggs</option><option value="beef">Beef (lean)</option><option value="turkey">Turkey breast</option></optgroup>
+        <optgroup label="Dairy"><option value="whole_milk">Whole milk</option><option value="yogurt">Greek yogurt</option><option value="cottage">Cottage cheese</option></optgroup>
+        <optgroup label="Sauces (tbsp)"><option value="mayo">Mayonnaise</option><option value="bbq">BBQ sauce</option><option value="ketchup">Ketchup</option><option value="hot_sauce">Hot sauce</option><option value="soy_sauce">Soy sauce</option></optgroup>
+        <optgroup label="Vegetables"><option value="broccoli">Broccoli</option><option value="spinach">Spinach</option><option value="zucchini">Zucchini</option><option value="green_beans">Green beans</option><option value="carrots">Carrots</option><option value="tomato">Tomato</option><option value="cucumber">Cucumber</option><option value="bell_pepper">Bell pepper</option></optgroup>
+      </select>
+      <div class="calc-row" style="margin-bottom:12px;">
+        <input class="calc-input" id="cc-qty" type="number" placeholder="Qty (g / ml / tbsp)" min="1">
+        <button class="btn-calc" onclick="addCustomItem()">Add</button>
+      </div>
+
+      <div id="custom-items" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
+
+      <div style="background:rgba(233,69,96,0.08);border:0.5px solid rgba(233,69,96,0.2);border-radius:var(--radius-sm);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text2);">Custom meal total</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);letter-spacing:1px;"><span id="custom-total">0</span> kcal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const MEALS=[
+  {n:1,name:"Breakfast",time:"8:00 AM",kcal:"~850 kcal",foods:[{f:"White rice",q:"250–300g"},{f:"Chicken breast or fish",q:"200g"},{f:"Light vegetables",q:"As desired"},{f:"Mass gainer shake",q:"½ daily dose"},{f:"Brewer's yeast",q:"3 tablets"}],note:"Start strong — this is your foundation meal. Don't skip it."},
+  {n:2,name:"Mid-morning",time:"11:00 AM",kcal:"~520 kcal",foods:[{f:"White rice",q:"150g"},{f:"Chicken breast",q:"200g"},{f:"Sauce of your choice",q:"To taste"}],note:"Add any sauce you like — BBQ, ketchup, mayo, hot sauce... Flavor is what keeps you consistent."},
+  {n:3,name:"Lunch",time:"2:00 PM",kcal:"~580 kcal",foods:[{f:"White rice",q:"250–300g"},{f:"Sardines or fish",q:"1 can"},{f:"Light vegetables",q:"As desired"},{f:"Sauce of your choice",q:"To taste"}],note:"White rice digests fast — perfect for an ectomorph metabolism."},
+  {n:4,name:"Afternoon",time:"6:00 PM",kcal:"~450 kcal",foods:[{f:"Sweet potato",q:"100–150g"},{f:"Chicken breast",q:"200g"},{f:"Light vegetables",q:"As desired"},{f:"Sauce of your choice",q:"To taste"}],note:""},
+  {n:5,name:"Pre-sleep",time:"Max 1h before bed",kcal:"~750 kcal",foods:[{f:"Oats",q:"80–100g"},{f:"Milk or yogurt",q:"200ml"},{f:"Mass gainer shake",q:"½ daily dose"},{f:"Brewer's yeast",q:"3 tablets"}],note:"While you sleep, your body rebuilds. Give it the fuel it needs."}
+];
+
+// Meal check state & custom meals
+if(!window.mealChecked) window.mealChecked={};
+if(!window.customMeals) window.customMeals={};
+
+function getTodayKey(){return new Date().toISOString().slice(0,10);}
+
+function toggleCheck(mealNum){
+  const key=getTodayKey()+'-'+mealNum;
+  window.mealChecked[key]=!window.mealChecked[key];
+  try{localStorage.setItem('mealChecked',JSON.stringify(window.mealChecked));}catch(e){}
+  renderMealCheck(mealNum);
+  updateDailyProgress();
+  updateCheckAllBtn();
+  // Check if all 3 reset conditions are met
+  checkResetConditions();
+}
+
+function renderMealCheck(mealNum){
+  const key=getTodayKey()+'-'+mealNum;
+  const done=!!window.mealChecked[key];
+  const btn=document.getElementById('check-btn-'+mealNum);
+  const card=document.getElementById('meal-card-'+mealNum);
+  if(btn){btn.textContent=done?'✓ Done':'Mark as eaten';btn.style.background=done?'#22c55e':'var(--accent)';}
+  if(card){card.style.borderColor=done?'rgba(34,197,94,0.4)':'var(--border)';}
+}
+
+// Base kcal per meal (estimated defaults)
+const MEAL_BASE_KCAL={1:850,2:520,3:580,4:450,5:750};
+
+function getDailyKcal(){
+  let total=0;
+  for(let i=1;i<=5;i++){
+    // Start with base kcal for each checked meal
+    if(window.mealChecked[getTodayKey()+'-'+i]){
+      total+=MEAL_BASE_KCAL[i];
+      // Add custom meal items if any
+      const custom=window.customMeals[i]||[];
+      custom.forEach(item=>total+=item.kcal);
+    }
+  }
+  return total;
+}
+
+function getDaysRemaining(){
+  if(!state.start) return 42;
+  const days=Math.floor((new Date()-new Date(state.start))/86400000);
+  return Math.max(0, 42-days);
+}
+
+function updateDailyProgress(){
+  let done=0;
+  for(let i=1;i<=5;i++){if(window.mealChecked[getTodayKey()+'-'+i])done++;}
+  const el=document.getElementById('meals-done');
+  if(el){
+    el.textContent=done+'/5 meals done today';
+    el.style.color=done===5?'#22c55e':'var(--text2)';
+  }
+  if(done===5){
+    const celebKey='celebrated-'+getTodayKey();
+    if(!localStorage.getItem(celebKey)){
+      setTimeout(()=>{
+        // Fill in dynamic values
+        const name=state.name||'Champion';
+        const kcal=getDailyKcal();
+        const daysLeft=getDaysRemaining();
+        document.getElementById('cel-title').textContent='Well done, '+name+'!';
+        document.getElementById('cel-sub').textContent=
+          'You crushed all 5 meals today. You gave your body everything it needs to grow. This is exactly how champions are built — one day at a time.';
+        document.getElementById('cel-kcal').textContent=kcal.toLocaleString();
+        document.getElementById('cel-days').textContent=daysLeft;
+        document.getElementById('celebrate-overlay').classList.add('show');
+      },400);
+      try{localStorage.setItem(celebKey,'1');}catch(e){}
+    }
+  }
+}
+
+function closeCelebration(){
+  document.getElementById('celebrate-overlay').classList.remove('show');
+  // Condition 3 is now met — check all 3 conditions
+  checkResetConditions();
+}
+
+function openCustomMeal(mealNum){
+  document.getElementById('custom-overlay').style.display='flex';
+  document.getElementById('custom-meal-num').textContent='Meal '+mealNum;
+  document.getElementById('custom-meal-id').value=mealNum;
+  const saved=window.customMeals[mealNum]||[];
+  renderCustomItems(saved);
+  document.getElementById('custom-total').textContent='0';
+  recalcCustom();
+}
+
+function closeCustomMeal(){document.getElementById('custom-overlay').style.display='none';}
+
+function renderCustomItems(items){
+  const list=document.getElementById('custom-items');
+  list.innerHTML='';
+  items.forEach((item,i)=>{
+    list.innerHTML+=`<div class="custom-item">
+      <div class="custom-item-info"><span class="custom-item-name">${item.name}</span><span class="custom-item-kcal">${item.kcal} kcal · ${item.qty}${item.unit}</span></div>
+      <button class="custom-item-del" onclick="removeCustomItem(${i})">✕</button>
+    </div>`;
+  });
+}
+
+function addCustomItem(){
+  const food=document.getElementById('cc-food').value;
+  const qty=parseFloat(document.getElementById('cc-qty').value);
+  if(!food||!qty||qty<=0){alert('Select a food and enter a quantity.');return;}
+  const f=FOOD_DB[food];
+  const isSauce=f.unit==='tbsp';
+  const ratio=isSauce?qty:qty/100;
+  const kcal=Math.round(f.kcal*ratio);
+  const mealNum=parseInt(document.getElementById('custom-meal-id').value);
+  if(!window.customMeals[mealNum])window.customMeals[mealNum]=[];
+  window.customMeals[mealNum].push({name:f.name,qty:Math.round(qty),unit:f.unit==='tbsp'?' tbsp':f.unit==='ml'?'ml':'g',kcal});
+  try{localStorage.setItem('customMeals',JSON.stringify(window.customMeals));}catch(e){}
+  renderCustomItems(window.customMeals[mealNum]);
+  document.getElementById('cc-qty').value='';
+  recalcCustom();
+}
+
+function removeCustomItem(idx){
+  const mealNum=parseInt(document.getElementById('custom-meal-id').value);
+  window.customMeals[mealNum].splice(idx,1);
+  try{localStorage.setItem('customMeals',JSON.stringify(window.customMeals));}catch(e){}
+  renderCustomItems(window.customMeals[mealNum]);
+  recalcCustom();
+}
+
+function recalcCustom(){
+  const mealNum=parseInt(document.getElementById('custom-meal-id').value);
+  const items=window.customMeals[mealNum]||[];
+  const total=items.reduce((s,i)=>s+i.kcal,0);
+  document.getElementById('custom-total').textContent=total;
+}
+
+function buildMeals(){
+  // Load saved state
+  try{const d=localStorage.getItem('mealChecked');if(d)window.mealChecked=JSON.parse(d);}catch(e){}
+  try{const d=localStorage.getItem('customMeals');if(d)window.customMeals=JSON.parse(d);}catch(e){}
+
+  const list=document.getElementById('meals-list');
+  list.innerHTML='';
+
+  // Daily progress bar
+  list.innerHTML+=`<div class="daily-prog-bar" id="meals-done-wrap">
+    <span id="meals-done">0/5 meals done today</span>
+  </div>`;
+
+  MEALS.forEach(m=>{
+    const div=document.createElement('div');
+    div.className='meal-card';
+    div.id='meal-card-'+m.n;
+    const foods=m.foods.map(f=>`<div class="food-row"><span class="food-nm">${f.f}</span><span class="food-qty">${f.q}</span></div>`).join('');
+    const note=m.note?`<div class="meal-note-txt">${m.note}</div>`:'';
+    const customItems=window.customMeals[m.n]||[];
+    const customSection=`<div class="custom-section">
+      <div class="custom-section-title">Your custom foods${customItems.length>0?' ('+customItems.reduce((s,i)=>s+i.kcal,0)+' kcal)':''}</div>
+      ${customItems.map(i=>`<div class="custom-mini-item"><span>${i.name} — ${i.qty}${i.unit}</span><span class="custom-mini-kcal">${i.kcal} kcal</span></div>`).join('')}
+      <button class="btn-customize" onclick="openCustomMeal(${m.n})">+ Customize this meal</button>
+    </div>`;
+    div.innerHTML=`
+      <div class="meal-hdr" onclick="toggleMeal(this)">
+        <div class="meal-left">
+          <div class="meal-num">${m.n}</div>
+          <div><div class="meal-nm">${m.name}</div><div class="meal-tm">${m.time}</div></div>
+        </div>
+        <div class="meal-right"><div class="meal-kcal">${m.kcal}</div><div class="meal-chevron">▼</div></div>
+      </div>
+      <div class="meal-body">
+        ${foods}${note}${customSection}
+        <button class="btn-check" id="check-btn-${m.n}" onclick="toggleCheck(${m.n})">Mark as eaten</button>
+      </div>`;
+    list.appendChild(div);
+  });
+  // Init check states
+  for(let i=1;i<=5;i++) renderMealCheck(i);
+  updateDailyProgress();
+  updateCheckAllBtn();
+}
+
+const FOOD_DB={
+  white_rice:   {name:"White rice (cooked)",  cat:"Carbs",    kcal:130, p:2.7, c:28.2, f:0.3, unit:"g"},
+  brown_rice:   {name:"Brown rice (cooked)",  cat:"Carbs",    kcal:123, p:2.7, c:25.6, f:1.0, unit:"g"},
+  sweet_potato: {name:"Sweet potato (cooked)",cat:"Carbs",    kcal:90,  p:2.0, c:20.7, f:0.1, unit:"g"},
+  oats:         {name:"Oats (dry)",           cat:"Carbs",    kcal:389, p:16.9,c:66.3, f:6.9, unit:"g"},
+  pasta:        {name:"Pasta (cooked)",       cat:"Carbs",    kcal:158, p:5.8, c:31.0, f:0.9, unit:"g"},
+  bread:        {name:"White bread",          cat:"Carbs",    kcal:265, p:9.0, c:49.0, f:3.2, unit:"g"},
+  quinoa:       {name:"Quinoa (cooked)",      cat:"Carbs",    kcal:120, p:4.4, c:21.3, f:1.9, unit:"g"},
+  chicken_breast:{name:"Chicken breast",      cat:"Protein",  kcal:165, p:31.0,c:0.0,  f:3.6, unit:"g"},
+  sardines:     {name:"Sardines (canned)",    cat:"Protein",  kcal:208, p:24.6,c:0.0,  f:11.5,unit:"g"},
+  tuna:         {name:"Tuna (canned)",        cat:"Protein",  kcal:116, p:25.5,c:0.0,  f:1.0, unit:"g"},
+  salmon:       {name:"Salmon",              cat:"Protein",  kcal:208, p:20.4,c:0.0,  f:13.4,unit:"g"},
+  eggs:         {name:"Eggs (whole)",         cat:"Protein",  kcal:155, p:13.0,c:1.1,  f:11.0,unit:"g"},
+  beef:         {name:"Beef (lean)",          cat:"Protein",  kcal:218, p:26.1,c:0.0,  f:12.0,unit:"g"},
+  turkey:       {name:"Turkey breast",        cat:"Protein",  kcal:135, p:30.0,c:0.0,  f:1.0, unit:"g"},
+  whole_milk:   {name:"Whole milk",           cat:"Dairy",    kcal:61,  p:3.2, c:4.8,  f:3.3, unit:"ml"},
+  yogurt:       {name:"Greek yogurt",         cat:"Dairy",    kcal:59,  p:10.0,c:3.6,  f:0.4, unit:"g"},
+  cottage:      {name:"Cottage cheese",       cat:"Dairy",    kcal:98,  p:11.1,c:3.4,  f:4.3, unit:"g"},
+  mayo:         {name:"Mayonnaise",           cat:"Sauce",    kcal:94,  p:0.1, c:0.4,  f:10.3,unit:"tbsp"},
+  bbq:          {name:"BBQ sauce",            cat:"Sauce",    kcal:29,  p:0.3, c:6.9,  f:0.1, unit:"tbsp"},
+  ketchup:      {name:"Ketchup",              cat:"Sauce",    kcal:17,  p:0.2, c:4.1,  f:0.0, unit:"tbsp"},
+  hot_sauce:    {name:"Hot sauce",            cat:"Sauce",    kcal:1,   p:0.1, c:0.1,  f:0.0, unit:"tbsp"},
+  soy_sauce:    {name:"Soy sauce",            cat:"Sauce",    kcal:8,   p:1.3, c:0.8,  f:0.0, unit:"tbsp"},
+  broccoli:     {name:"Broccoli",             cat:"Veggies",  kcal:34,  p:2.8, c:6.6,  f:0.4, unit:"g"},
+  spinach:      {name:"Spinach",              cat:"Veggies",  kcal:23,  p:2.9, c:3.6,  f:0.4, unit:"g"},
+  zucchini:     {name:"Zucchini",             cat:"Veggies",  kcal:17,  p:1.2, c:3.1,  f:0.3, unit:"g"},
+  green_beans:  {name:"Green beans",          cat:"Veggies",  kcal:31,  p:1.8, c:7.1,  f:0.1, unit:"g"},
+  carrots:      {name:"Carrots",              cat:"Veggies",  kcal:41,  p:0.9, c:9.6,  f:0.2, unit:"g"},
+  tomato:       {name:"Tomato",               cat:"Veggies",  kcal:18,  p:0.9, c:3.9,  f:0.2, unit:"g"},
+  cucumber:     {name:"Cucumber",             cat:"Veggies",  kcal:15,  p:0.7, c:3.6,  f:0.1, unit:"g"},
+  bell_pepper:  {name:"Bell pepper",          cat:"Veggies",  kcal:31,  p:1.0, c:6.0,  f:0.3, unit:"g"},
+};
+
+function buildFoodDB(){
+  const list=document.getElementById('food-db-list');
+  list.innerHTML='';
+  Object.entries(FOOD_DB).forEach(([key,f])=>{
+    const isSauce=f.unit==='tbsp';
+    const perLabel=isSauce?'per tbsp':'per 100g';
+    list.innerHTML+=`<div class="food-db-item" onclick="prefillCalc('${key}')">
+      <div class="fdb-left"><div class="fdb-name">${f.name}</div><div class="fdb-cat">${f.cat} · ${perLabel} · P:${f.p}g C:${f.c}g F:${f.f}g</div></div>
+      <div class="fdb-kcal">${f.kcal} kcal</div>
+    </div>`;
+  });
+}
+
+function prefillCalc(key){
+  document.getElementById('calc-food').value=key;
+  updateCalcUnit();
+  document.getElementById('calc-qty').focus();
+}
+
+function updateCalcUnit(){
+  const key=document.getElementById('calc-food').value;
+  const food=FOOD_DB[key];
+  if(!food){document.getElementById('calc-unit-label').textContent='g';return;}
+  document.getElementById('calc-unit-label').textContent=food.unit==='tbsp'?'tbsp':food.unit==='ml'?'ml':'g';
+}
+
+function calcFood(){
+  const key=document.getElementById('calc-food').value;
+  const qty=parseFloat(document.getElementById('calc-qty').value);
+  if(!key){alert('Please select a food.');return;}
+  if(!qty||qty<=0){alert('Please enter a valid quantity.');return;}
+  const f=FOOD_DB[key];
+  const isSauce=f.unit==='tbsp';
+  const ratio=isSauce?qty:qty/100;
+  const kcal=Math.round(f.kcal*ratio);
+  const prot=Math.round(f.p*ratio*10)/10;
+  const carb=Math.round(f.c*ratio*10)/10;
+  const fat=Math.round(f.f*ratio*10)/10;
+  const unit=f.unit==='tbsp'?`tbsp of ${f.name}`:(f.unit==='ml'?`ml of ${f.name}`:`g of ${f.name}`);
+  document.getElementById('calc-kcal').textContent=kcal+' kcal';
+  document.getElementById('calc-res-sub').textContent=`for ${qty} ${unit}`;
+  document.getElementById('calc-p').textContent=prot+'g';
+  document.getElementById('calc-c').textContent=carb+'g';
+  document.getElementById('calc-f').textContent=fat+'g';
+  document.getElementById('calc-result').classList.add('show');
+}
+
+document.getElementById('calc-food').addEventListener('change',()=>{updateCalcUnit();document.getElementById('calc-result').classList.remove('show');});
+
+const TIPS=[
+  "Set your 5 meal alarms right now. Don't rely on hunger — ectomorphs simply don't feel it enough.",
+  "Drink a full glass of water before Meal 1. Hydration activates nutrient absorption from the start.",
+  "Not hungry at meal time? Eat anyway — even a smaller portion. Your stomach will adapt within 2 weeks.",
+  "White rice digests fast and hits your bloodstream quickly. For a bulk, that's exactly what you want.",
+  "The mass gainer before bed keeps your body in an anabolic state throughout the night.",
+  "Brewer's yeast is your secret weapon. It redirects nutrients efficiently and builds your appetite over time.",
+  "Weigh yourself every Monday morning, same time, before eating or drinking anything.",
+  "Avoid long cardio sessions — they cancel your caloric surplus and stall your progress.",
+  "After 6 weeks, your stomach will have expanded. Eating this volume will feel completely natural.",
+  "Once you break through — you can gain or lose at will. That's the real reward of this program."
+];
+
+let state={name:'',sw:0,cw:0,tw:0,start:null,log:[]};
+let wChart=null;
+
+function save(){try{localStorage.setItem('ectoState',JSON.stringify(state))}catch(e){}}
+function load(){try{const d=localStorage.getItem('ectoState');if(d){state=JSON.parse(d);if(state.start)state.start=new Date(state.start);state.log.forEach(e=>{if(e.ts)e.ts=new Date(e.ts)});return true}}catch(e){}return false}
+
+// ── PROFILE PHOTO ──
+function handleProfilePhoto(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const dataUrl=ev.target.result;
+    try{localStorage.setItem('profilePhoto',dataUrl);}catch(err){}
+    renderProfilePhoto(dataUrl);
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderProfilePhoto(dataUrl){
+  const wrap=document.getElementById('profile-avatar-wrap');
+  if(!wrap)return;
+  if(dataUrl){
+    wrap.innerHTML=`<div class="profile-avatar" onclick="document.getElementById('profile-photo-input').click()" title="Change photo"><img src="${dataUrl}" alt="profile"></div>`;
+  } else {
+    wrap.innerHTML=`<div class="profile-avatar-placeholder" onclick="document.getElementById('profile-photo-input').click()" title="Add profile photo">📷</div>`;
+  }
+}
+
+// ── CHECK ALL / UNCHECK ALL ──
+function toggleCheckAll(){
+  const allDone=[1,2,3,4,5].every(i=>!!window.mealChecked[getTodayKey()+'-'+i]);
+  for(let i=1;i<=5;i++){
+    window.mealChecked[getTodayKey()+'-'+i]=!allDone;
+    renderMealCheck(i);
+  }
+  try{localStorage.setItem('mealChecked',JSON.stringify(window.mealChecked));}catch(e){}
+  updateDailyProgress();
+  updateCheckAllBtn();
+  checkResetConditions();
+}
+
+function updateCheckAllBtn(){
+  const btn=document.getElementById('btn-check-all');
+  if(!btn)return;
+  const allDone=[1,2,3,4,5].every(i=>!!window.mealChecked[getTodayKey()+'-'+i]);
+  if(allDone){
+    btn.classList.add('all-done');
+    btn.innerHTML='☑ &nbsp;Uncheck all meals';
+  } else {
+    btn.classList.remove('all-done');
+    btn.innerHTML='☐ &nbsp;Check / uncheck all meals';
+  }
+}
+
+// ── COUNTDOWN & AUTO-RESET (3 conditions) ──
+// Reset only when: 1) hour >= 20, 2) all 5 meals checked, 3) celebration seen
+let countdownInterval=null;
+
+function checkResetConditions(){
+  const now=new Date();
+  const hour=now.getHours();
+  const allChecked=[1,2,3,4,5].every(i=>!!window.mealChecked[getTodayKey()+'-'+i]);
+  const celebSeen=!!localStorage.getItem('celebrated-'+getTodayKey());
+  if(hour>=20 && allChecked && celebSeen){
+    // All 3 conditions met — start countdown if not already running
+    if(!countdownInterval){
+      // Save the trigger time if not already saved
+      if(!localStorage.getItem('resetTriggerTime')){
+        try{localStorage.setItem('resetTriggerTime',Date.now());}catch(e){}
+      }
+      startCountdown();
+    }
+  }
+}
+
+function startCountdown(){
+  if(countdownInterval)clearInterval(countdownInterval);
+  const card=document.getElementById('countdown-card');
+  if(card)card.style.display='flex';
+  countdownInterval=setInterval(()=>{
+    const triggerTime=parseInt(localStorage.getItem('resetTriggerTime')||Date.now());
+    const resetAt=triggerTime+(8*60*60*1000);
+    const remaining=resetAt-Date.now();
+    if(remaining<=0){
+      autoResetMeals();
+      return;
+    }
+    const h=Math.floor(remaining/3600000);
+    const m=Math.floor((remaining%3600000)/60000);
+    const s=Math.floor((remaining%60000)/1000);
+    const el=document.getElementById('countdown-display');
+    if(el)el.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  },1000);
+}
+
+function autoResetMeals(){
+  clearInterval(countdownInterval);
+  countdownInterval=null;
+  const today=getTodayKey();
+  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  for(let i=1;i<=5;i++){
+    delete window.mealChecked[today+'-'+i];
+    delete window.mealChecked[yesterday+'-'+i];
+    renderMealCheck(i);
+  }
+  try{localStorage.setItem('mealChecked',JSON.stringify(window.mealChecked));}catch(e){}
+  try{localStorage.removeItem('resetTriggerTime');}catch(e){}
+  const card=document.getElementById('countdown-card');
+  if(card)card.style.display='none';
+  const el=document.getElementById('countdown-display');
+  if(el)el.textContent='—';
+  updateDailyProgress();
+  updateCheckAllBtn();
+}
+
+function startApp(){
+  const n=document.getElementById('ob-name').value.trim();
+  const w=parseFloat(document.getElementById('ob-weight').value);
+  const t=parseFloat(document.getElementById('ob-target').value);
+  if(!n||!w||!t||w<80||t<80){alert('Please fill in all fields with valid values.');return;}
+  if(t<=w){alert('Target weight should be higher than current weight.');return;}
+  state={name:n,sw:w,cw:w,tw:t,start:new Date(),log:[{date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),weight:w,ts:new Date()}]};
+  save();buildMeals();renderDash();goTo('dash','nav-dash');
+}
+
+function renderDash(){
+  document.getElementById('dash-name').textContent=state.name||'—';
+  if(state.start){const days=Math.floor((new Date()-new Date(state.start))/86400000);const wk=Math.min(6,Math.floor(days/7)+1);document.getElementById('dash-week').textContent=`Week ${wk} of 6`;}
+  document.getElementById('m-cur').textContent=state.cw?state.cw.toFixed(1):'—';
+  const gained=Math.max(0,state.cw-state.sw);
+  document.getElementById('m-gain').textContent=(state.cw?'+'+gained.toFixed(1):'—');
+  document.getElementById('m-tgt').textContent=state.tw||'—';
+  const range=state.tw-state.sw;
+  const pct=range>0?Math.min(100,Math.round((gained/range)*100)):0;
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('daily-tip').textContent=TIPS[new Date().getDay()%TIPS.length];
+}
+
+function toggleMeal(el){
+  const body=el.nextElementSibling;
+  const chev=el.querySelector('.meal-chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+function logWeight(){
+  const val=parseFloat(document.getElementById('new-weight').value);
+  if(isNaN(val)||val<80||val>400){alert('Please enter a valid weight (80–400 lbs).');return;}
+  state.cw=val;
+  state.log.push({date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),weight:val,ts:new Date()});
+  document.getElementById('new-weight').value='';
+  save();renderTracker();renderDash();
+}
+
+function renderTracker(){
+  const log=document.getElementById('weight-log');
+  if(!state.log||state.log.length===0){log.innerHTML='<div class="empty-state">No entries yet. Log your first weight above.</div>';return;}
+  log.innerHTML='';
+  [...state.log].reverse().forEach((e,i,arr)=>{
+    const prev=arr[i+1];
+    const diff=prev?(e.weight-prev.weight):0;
+    let diffHtml='';
+    if(prev){const cls=diff>=0?'log-diff':'log-diff down';const sign=diff>=0?'+':'';diffHtml=`<span class="${cls}">${sign}${diff.toFixed(1)} lbs</span>`;}
+    log.innerHTML+=`<div class="log-item"><span class="log-date">${e.date}</span><span class="log-wt">${e.weight} lbs</span>${diffHtml}</div>`;
+  });
+  renderChart();
+}
+
+function renderChart(){
+  const ctx=document.getElementById('weightChart').getContext('2d');
+  const labels=state.log.map(e=>e.date);
+  const data=state.log.map(e=>e.weight);
+  if(wChart)wChart.destroy();
+  wChart=new Chart(ctx,{
+    type:'line',
+    data:{labels,datasets:[{label:'Weight (lbs)',data,borderColor:'#E94560',backgroundColor:'rgba(233,69,96,0.1)',borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#E94560',pointBorderColor:'#0F0F1A',pointBorderWidth:2,tension:0.35,fill:true}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#1A1A2E',titleColor:'#F0F0F0',bodyColor:'#A0A0B8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#606078',font:{size:11},maxRotation:0}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#606078',font:{size:11}}}
+      }
+    }
+  });
+}
+
+function goTo(screen,navId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  if(navId)document.getElementById(navId).classList.add('active');
+  if(screen==='tracker')renderTracker();
+  if(screen==='dash')renderDash();
+}
+
+// Init
+window.addEventListener('DOMContentLoaded',()=>{
+  buildMeals();buildFoodDB();
+  if(load()&&state.name){renderDash();goTo('dash','nav-dash');}
+  // Restore profile photo
+  try{const p=localStorage.getItem('profilePhoto');if(p)renderProfilePhoto(p);}catch(e){}
+  // Restore countdown if already triggered
+  try{
+    const t=localStorage.getItem('resetTriggerTime');
+    if(t){
+      const remaining=parseInt(t)+(8*60*60*1000)-Date.now();
+      if(remaining>0) startCountdown();
+      else autoResetMeals();
+    }
+  }catch(e){}
+});
+</script>
+</body>
+</html>
